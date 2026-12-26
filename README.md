@@ -34,7 +34,7 @@
 2. **Open ClickLock.exe.** It immediately blocks keystrokes, scrolling and clicks outside the popup. You can still move the pointer.
 3. **Click Restore access** or **×** to close the popup and resume normal input.
 
-If the popup is out of reach, press **Ctrl+Alt+Delete**, open **Task Manager** and end **ClickLock.exe**. [More troubleshooting tips](docs/README.md#troubleshooting)
+Can't reach the popup? Press **Ctrl+Alt+Delete**, open **Task Manager** and end **ClickLock.exe**. [Troubleshooting](docs/README.md#troubleshooting)
 
 ![Click Lock between a keyboard and mouse, with the shading slider at its default 45% and both ways to exit visible.](docs/showcase/detail.webp)
 

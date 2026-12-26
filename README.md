@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/showcase/mark.svg" width="76" height="76" alt="">
+  <img src="assets/click-lock.svg" width="76" height="76" alt="">
 </p>
 
 <h1 align="center">Click Lock</h1>
@@ -7,11 +7,11 @@
 <p align="center"><strong>Clean your keyboard and mouse while your Windows apps keep running.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/w-rakeeb/click-lock/releases/latest"><img src="https://img.shields.io/github/v/release/w-rakeeb/click-lock?label=release&amp;color=ffad78" alt="Latest release"></a>
-  <a href="https://github.com/w-rakeeb/click-lock/releases"><img src="https://img.shields.io/github/downloads/w-rakeeb/click-lock/total?color=9ce4c5" alt="Release downloads"></a>
-  <img src="https://img.shields.io/badge/platform-Windows-97caff" alt="Platform Windows">
-  <img src="https://img.shields.io/badge/setup-portable-c3a7ff" alt="Portable">
-  <a href="https://github.com/w-rakeeb/click-lock/releases/latest/download/ClickLock-Windows.zip"><img src="https://img.shields.io/badge/ZIP-20.5%20KiB-ffb8c8" alt="ZIP size 20.5 KiB"></a>
+  <a href="https://github.com/w-rakeeb/click-lock/releases/latest"><img src="https://img.shields.io/github/v/release/w-rakeeb/click-lock" alt="Latest release"></a>
+  <a href="https://github.com/w-rakeeb/click-lock/releases"><img src="https://img.shields.io/github/downloads/w-rakeeb/click-lock/total" alt="Release downloads"></a>
+  <img src="https://img.shields.io/badge/platform-Windows-blue" alt="Platform Windows">
+  <img src="https://img.shields.io/badge/setup-portable-brightgreen" alt="Portable">
+  <a href="https://github.com/w-rakeeb/click-lock/releases/latest/download/ClickLock-Windows.zip"><img src="https://img.shields.io/badge/ZIP-20.5%20KiB-blue" alt="ZIP size 20.5 KiB"></a>
 </p>
 
 <p align="center">

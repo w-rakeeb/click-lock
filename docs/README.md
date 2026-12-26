@@ -6,7 +6,7 @@
 
 1. Choose **Extract All** on the downloaded ZIP. Pick a folder where your Windows account can save files.
 2. Open **ClickLock.exe** when you're ready to pause input. The lock starts as soon as the popup appears.
-3. Move the pointer to **Restore access** or the **×** in the top right to resume. Either action closes Click Lock.
+3. Click **Restore access** or the **×** in the top right to resume. Either action closes Click Lock.
 
 ![The 304 by 200 pixel Click Lock popup with the default 45% shading](showcase/popup.png)
 
@@ -22,7 +22,15 @@ While Click Lock is open, keystrokes, clicks outside the popup and scrolling are
 | Shading at 100% | Makes the background black across displays. The controls stay visible. |
 | Restore access or × | Removes the shading, releases input and exits. |
 
-The popup uses a fixed 304 × 200 pixel layout. Its apparent size can differ between monitors with different scaling settings.
+At 100% scaling the panel is 304 × 200 pixels. Windows versions with per-monitor DPI support can resize it when it moves. If a monitor disconnects, the panel moves into the available work area. Shading follows the connected displays.
+
+[Try the two-monitor preview](https://click-lock.vercel.app/#demo) in a browser. Only the pictured screens dim.
+
+## Input coverage
+
+Use the primary mouse button to drag the header, adjust shading or exit. Secondary, middle, side buttons and vertical and horizontal wheel events are blocked, including over the controls. Pointer movement remains available. Ordinary keys and shortcuts are paused.
+
+Click Lock handles Windows desktop keyboard and mouse events. Custom device buttons, direct hardware input, touch gestures and the Windows secure desktop may behave differently. Test unusual peripherals with a blank document first.
 
 ## Troubleshooting
 
@@ -32,7 +40,7 @@ Press **Ctrl+Alt+Delete**, open **Task Manager** and end **ClickLock.exe**. If i
 
 **Why didn't my position or shading stick?**
 
-Extract the ZIP before launching. Click Lock saves preferences beside the executable. Move it to a folder you can write to. If the previous location is outside the current working areas, the popup returns to the display containing your pointer.
+Extract the ZIP before launching. Click Lock saves preferences beside the executable on a normal exit. Force-closing it can discard recent changes. Move it to a folder you can write to. If the previous location is outside the current working areas, the popup returns to the display containing your pointer.
 
 **Can I leave my PC unattended with Click Lock running?**
 

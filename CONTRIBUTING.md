@@ -20,6 +20,12 @@ The script compiles a staged copy with warnings treated as errors. It briefly sh
 
 **The live test temporarily takes control of input.** Save work first. It sends mouse and keyboard events to test windows, exercises both ways to unlock, and briefly shades the displays. It includes a 15-second watchdog and a 20-second parent timeout. Run it only on an interactive Windows desktop you control.
 
+## Website and artwork
+
+The [website](website/) is plain HTML, CSS and JavaScript. Serve that folder as a static root. No package installation, API keys or Blob storage are needed. Check both exits, slider endpoints, keyboard focus and the narrow layout before publishing.
+
+Keep the popup at its native aspect ratio and use [the original icon](assets/click-lock.svg). For a release, refresh the preview and check the version and ZIP size in both the site and README. Keep the executable and checksum on the GitHub release.
+
 ## Submitting changes
 
 - Keep the change focused. Describe the behavior before and after, and list the checks you ran.

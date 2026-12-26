@@ -115,6 +115,8 @@ internal static class ClickLockLiveTests
                 int clicks = probe.ClicksReceived, keys = probe.KeysReceived, wheels = probe.WheelsReceived;
 
                 popup = (Form)Activator.CreateInstance(popupType, new object[] { false });
+                int extraDown = 0;
+                popup.MouseDown += delegate(object sender, MouseEventArgs e) { if (e.Button != MouseButtons.Left) extraDown++; };
                 int popupKeys = 0;
                 popup.KeyDown += delegate(object sender, KeyEventArgs key) { popupKeys++; key.SuppressKeyPress = true; };
                 popup.Show(); Pump(150);
@@ -125,6 +127,12 @@ internal static class ClickLockLiveTests
                 Check(probe.KeysReceived == keys && popupKeys == 0, "actual keyboard input blocked");
                 Check(probe.WheelsReceived == wheels, "actual outside mouse wheel blocked");
 
+                Mouse(8, 0); Mouse(16, 0); Mouse(32, 0); Mouse(64, 0);
+                Mouse(128, 1); Mouse(256, 1); Mouse(128, 2); Mouse(256, 2); Pump(80);
+                Check(probe.ClicksReceived == clicks, "right, middle and both side clicks blocked at zero shading");
+                Move(popup.PointToScreen(new Point(150, 160)));
+                Mouse(8, 0); Mouse(16, 0); Mouse(32, 0); Mouse(64, 0); Pump(90);
+                Check(extraDown == 0 && popup.Visible, "secondary clicks cannot trigger popup controls");
                 Check(GetForegroundWindow() == popup.Handle, "blocked outside input preserves popup focus");
                 Point from = popup.PointToScreen(new Point(100, 20));
                 Screen destination = Screen.AllScreens.Length > 1 ? Screen.AllScreens[1] : Screen.PrimaryScreen;

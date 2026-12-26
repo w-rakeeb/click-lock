@@ -16,4 +16,4 @@ Download the ZIP and `SHA256SUMS.txt` from the [same release](https://github.com
 Get-FileHash .\ClickLock-Windows.zip -Algorithm SHA256
 ```
 
-Compare the result with the digest in the text file before extracting. The v1.0.0 executable is unsigned.
+Compare the result with the digest in the text file before extracting. The Windows executable is unsigned. Download it from the official GitHub release and check the hash before running it.

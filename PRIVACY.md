@@ -12,6 +12,10 @@ The app keeps three values in `settings.xml` beside the executable. They are the
 
 The optional `--preview` command writes an image of the app interface to the path you provide. It renders the popup directly, so the image contains no desktop content.
 
+## Website
+
+The [website](https://click-lock.vercel.app/) is a static page hosted by Vercel. Its demo changes the illustration in your browser. It cannot pause desktop input. The page loads its assets from the same origin. It includes no analytics, tracking pixels or Blob uploads. The hosting provider receives ordinary web requests. Downloads are served by GitHub.
+
 ## Reporting issues
 
 Public GitHub issues are visible to everyone. Crop screenshots to the popup and leave out personal files, account names and private notifications. Use [private vulnerability reporting](SECURITY.md) for security concerns.

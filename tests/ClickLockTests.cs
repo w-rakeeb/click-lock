@@ -61,6 +61,10 @@ internal static class ClickLockTests
                 {
                     Marshal.StructureToPtr(new Mouse { X = button.X, Y = button.Y }, data, false);
                     Check((IntPtr)Call(popup, "FilterMouse", 0, new IntPtr(0x201), data) == IntPtr.Zero, "popup clicks pass mouse filter");
+                    foreach (int msg in new int[] {0x204,0x205,0x207,0x208,0x20A,0x20B,0x20C,0x20E})
+                        Check((IntPtr)Call(popup, "FilterMouse", 0, new IntPtr(msg), data) == new IntPtr(1), "block non-primary input over popup " + msg);
+                    Marshal.StructureToPtr(new Mouse { X = popup.Left + 100, Y = popup.Top + 70 }, data, false);
+                    Check((IntPtr)Call(popup, "FilterMouse", 0, new IntPtr(0x201), data) == new IntPtr(1), "non-interactive popup text does not accept clicks");
                     Marshal.StructureToPtr(new Mouse { X = popup.Left, Y = popup.Top }, data, false);
                     Check((IntPtr)Call(popup, "FilterMouse", 0, new IntPtr(0x201), data) == new IntPtr(1), "clicks through transparent corners stay blocked");
                     Call(popup, "OnMouseDown", MouseAt(100, 20)); Check((bool)Field(popup, "dragging"), "header starts dragging");
@@ -82,8 +86,24 @@ internal static class ClickLockTests
                 Check(!(bool)Field(popup, "sliding"), "lost capture cancels slider interaction");
                 Call(popup, "OnMouseDown", MouseAt(150, 167)); Call(popup, "OnMouseUp", MouseAt(4, 100));
                 Check(popup.Visible, "releasing outside Restore does not unlock");
+                foreach (int dpi in new int[] { 120, 144, 192, 96 })
+                {
+                    Call(popup, "SetScale", dpi);
+                    Check(popup.Width == 304 * dpi / 96 && popup.Height == 200 * dpi / 96, "scaled popup size at " + dpi);
+                    Click(popup, 243*dpi/96, 119*dpi/96);
+                    Check((int)Field(popup, "shading") == 100, "scaled full shading at " + dpi);
+                    Click(popup, 88*dpi/96, 119*dpi/96);
+                    Check((int)Field(popup, "shading") == 0, "scaled zero shading at " + dpi);
+                }
+                Click(popup, 160, 119);
+                object cached = Field(popup, "surface");
+                Call(popup, "SetShading", 160);
+                Check(object.ReferenceEquals(cached, Field(popup, "surface")), "unchanged slider reuses surface");
+                popup.Location = new Point(Screen.PrimaryScreen.Bounds.Right - 8, Screen.PrimaryScreen.Bounds.Top);
+                Call(popup, "FitToDisplay", Screen.PrimaryScreen);
+                Check(Screen.PrimaryScreen.WorkingArea.Contains(popup.Bounds), "offscreen controls are brought back into view");
                 int initial = GetGuiResources(Process.GetCurrentProcess().Handle, 0);
-                for (int i = 0; i < 80; i++) Call(popup, "RefreshSurface");
+                for (int i = 0; i < 80; i++) Call(popup, "SetShading", 100 + i);
                 Check(GetGuiResources(Process.GetCurrentProcess().Handle, 0) - initial <= 2, "repeated rendering does not leak GDI handles");
                 Check(popup.Icon != null, "embedded app icon loads");
                 Check((IntPtr)Field(popup, "mouseHook") == IntPtr.Zero && (IntPtr)Field(popup, "keyboardHook") == IntPtr.Zero, "verification installs no global input hooks");

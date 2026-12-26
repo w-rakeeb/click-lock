@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click Lock for Windows • Clean keys. No typos.</title>
+  <meta name="description" content="Pause clicks, scrolling and keystrokes while cleaning your keyboard and mouse. Try the screen shading preview or download the portable Windows app.">
+  <meta name="theme-color" content="#fef4e8">
+  <meta property="og:title" content="Click Lock for Windows">
+  <meta property="og:description" content="Clean your keyboard and mouse while your apps keep running.">
+  <meta property="og:image" content="https://click-lock.vercel.app/share.jpg">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://click-lock.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="click-lock.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="#top" class="brand"><img src="click-lock.svg" alt="" width="38" height="38">Click Lock</a>
+  <nav aria-label="Main"><a href="#demo">Try it</a><a href="#guide">Guide</a><a href="#help">FAQ</a><a href="https://github.com/w-rakeeb/click-lock">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="intro">
+      <h1>Clean keys.<br>No typos.</h1>
+      <p>Clean your keyboard and mouse while your video plays. Click Lock pauses typing, clicks and scrolling on Windows.</p>
+      <a class="cta" href="https://github.com/w-rakeeb/click-lock/releases/latest/download/ClickLock-Windows.zip"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Download for Windows</a>
+      <p class="version"><a href="https://github.com/w-rakeeb/click-lock/releases/tag/v1.1.0">Version 1.1.0</a> &nbsp;·&nbsp; 22.4 KiB ZIP &nbsp;·&nbsp; Portable</p>
+    </div>
+    <img class="heroArt" src="laptop.webp" alt="Click Lock on a laptop with the Restore access button visible." width="1302" height="866" fetchpriority="high">
+  </section>
+  <section class="demo" id="demo">
+    <div class="demohead"><h2>Dim both screens.</h2><p>Drag the slider to try it here. Only the preview changes. Your mouse and keyboard stay active.</p></div>
+    <div class="desk">
+      <img src="displays.webp" width="1510" height="616" alt="A portrait monitor and a landscape monitor side by side.">
+      <div class="dim left"></div><div class="dim right"></div>
+      <div class="panel" data-ui>
+        <div class="topbar">Click Lock<button aria-label="Close preview" class="exit">×</button></div>
+        <div class="message"><img src="click-lock.svg" alt="" width="32" height="32"><div><strong>Input paused</strong><span>Keyboard and clicks are paused</span></div></div>
+        <div class="range"><label for="shade">Shading</label><input type="range" min="0" max="100" value="45" id="shade"><output for="shade">45%</output></div>
+        <button class="restore">Restore access</button>
+      </div>
+      <button class="again" hidden>Try again</button>
+    </div>
+    <p class="caption" role="status">The app starts at 45% and remembers your last setting.</p>
+  </section>
+  <section id="guide" class="guide">
+    <h2>From ZIP to clean desk.</h2>
+    <ol>
+      <li><h3>Extract the ZIP</h3><p>Choose <b>Extract All</b> and pick a folder you can write to. The app runs directly on Windows with .NET Framework 4.x.</p></li>
+      <li><h3>Open ClickLock.exe</h3><p>Input pauses right away. Drag the top bar to move the popup between screens. The pointer stays free.</p></li>
+      <li><h3>Restore access</h3><p>Click <b>Restore access</b> or the <b>×</b> to resume typing and clicking. The popup closes and saves its position and shading.</p></li>
+    </ol>
+    <a class="textlink" href="https://github.com/w-rakeeb/click-lock/blob/main/SECURITY.md#check-the-portable-download">Verify the unsigned download ↗</a>
+  </section>
+  <section class="faq" id="help">
+    <div class="helpTitle"><h2>Good to know.</h2><figure><img loading="lazy" src="popup.png" width="304" height="200" alt="Click Lock at its default size with both exit controls visible."><figcaption>Actual popup at 100% display scaling</figcaption></figure></div>
+    <div>
+      <details open><summary>How do I get control back?</summary><p>Click Restore access or ×. If you can’t reach the popup, press Ctrl+Alt+Delete, open Task Manager and end ClickLock.exe.</p></details>
+      <details><summary>What gets blocked?</summary><p>Typing, ordinary shortcuts, primary, right, middle and side clicks, and wheel scrolling. The popup still accepts left clicks on its controls. Windows reserves Ctrl+Alt+Delete. Special device gestures can behave differently.</p></details>
+      <details><summary>Does it work at zero shading?</summary><p>Yes. At 0% the desktop stays visible. At 100% the background turns black. You can still reach the popup at either setting.</p></details>
+      <details><summary>Does it record what I type?</summary><p>No. The app saves two coordinates and a shading percentage in settings.xml. It runs offline and keeps no keystroke log.</p></details>
+      <details><summary>Can I use it to secure my PC?</summary><p>Anyone can restore access. Exit Click Lock and press Win+L to lock your Windows session before stepping away.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="end"><strong>Click Lock</strong><a class="cta" href="https://github.com/w-rakeeb/click-lock/releases/latest/download/ClickLock-Windows.zip">Download for Windows</a></div>
+  <nav aria-label="Resources"><a href="https://github.com/w-rakeeb/click-lock">Source code</a><a href="https://github.com/w-rakeeb/click-lock/releases">Releases</a><a href="https://github.com/w-rakeeb/click-lock/blob/main/PRIVACY.md">Privacy</a><a href="https://github.com/w-rakeeb/click-lock/issues/new/choose">Report a bug</a></nav>
+</footer>
+</body>
+</html>

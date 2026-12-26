@@ -5,3 +5,4 @@
 *.zip
 .vs/
 Thumbs.db
+/website/.vercel/

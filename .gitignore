@@ -1,0 +1,7 @@
+/work/
+/settings.xml*
+*.exe
+*.pdb
+*.zip
+.vs/
+Thumbs.db

@@ -1,0 +1,30 @@
+name: Bug report
+description: Report an input, shading, positioning or startup problem.
+body:
+  - type: markdown
+    attributes:
+      value: "If you cannot reach Restore access, press Ctrl+Alt+Delete, open Task Manager and end ClickLock.exe. Please [report security issues privately](https://github.com/w-rakeeb/click-lock/security/advisories/new)."
+  - type: input
+    id: version
+    attributes:
+      label: Click Lock and Windows versions
+      placeholder: "Click Lock 1.0.0, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Include what you expected and what happened. Remove personal information from screenshots.
+    validations:
+      required: true
+  - type: input
+    id: displays
+    attributes:
+      label: Display setup
+      description: For display issues, include resolution, scaling, layout and shading level.
+  - type: textarea
+    id: recovery
+    attributes:
+      label: How did you restore input?
+      description: For input issues, tell us whether Restore access and the close button worked.

@@ -1,50 +1,68 @@
-![Click Lock for Windows — a portable input lock on a desktop monitor](docs/showcase/click-lock.png)
+<p align="center">
+  <img src="docs/showcase/mark.svg" width="76" height="76" alt="">
+</p>
 
-**[Download for Windows ↗](https://github.com/w-rakeeb/click-lock/releases/latest/download/ClickLock-Windows.zip)**　 · 　[Release notes](https://github.com/w-rakeeb/click-lock/releases/latest)　 · 　[View actual size](docs/showcase/popup.png)　 · 　[Build from source](#build-from-source)
+<h1 align="center">Click Lock</h1>
 
-Clean your keyboard while a video plays, wipe down your mouse, or let a cat walk across your desk. Click Lock blocks keystrokes, clicks, and scrolling while your apps keep running. The pointer stays free so you can always reach the controls.
+<p align="center"><strong>Clean your keyboard and mouse while your Windows apps keep running.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/w-rakeeb/click-lock/releases/latest"><img src="https://img.shields.io/github/v/release/w-rakeeb/click-lock?label=release&amp;color=ffad78" alt="Latest release"></a>
+  <a href="https://github.com/w-rakeeb/click-lock/releases"><img src="https://img.shields.io/github/downloads/w-rakeeb/click-lock/total?color=9ce4c5" alt="Release downloads"></a>
+  <img src="https://img.shields.io/badge/platform-Windows-97caff" alt="Platform Windows">
+  <img src="https://img.shields.io/badge/setup-portable-c3a7ff" alt="Portable">
+  <a href="https://github.com/w-rakeeb/click-lock/releases/latest/download/ClickLock-Windows.zip"><img src="https://img.shields.io/badge/ZIP-20.5%20KiB-ffb8c8" alt="ZIP size 20.5 KiB"></a>
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/w-rakeeb/click-lock/releases/latest/download/ClickLock-Windows.zip">Download for Windows</a></strong> &nbsp; · &nbsp;
+  <a href="https://github.com/w-rakeeb/click-lock/releases/latest">Release notes</a> &nbsp; · &nbsp;
+  <a href="SECURITY.md#check-the-portable-download">Verify download</a>
+</p>
+<p align="center">
+  <a href="docs/README.md">User guide</a> ·
+  <a href="CONTRIBUTING.md#build-from-source">Build from source</a> ·
+  <a href="PRIVACY.md">Privacy</a> ·
+  <a href="https://github.com/w-rakeeb/click-lock/issues/new/choose">Report a bug</a>
+</p>
+
+![Click Lock on a Windows laptop. The dark popup keeps Restore access within reach while input is paused.](docs/showcase/cover.webp)
 
 ## Start and stop
 
-Extract the ZIP to a writable folder and open **ClickLock.exe**. Input pauses immediately. Click **Restore access** or **×** to close the popup and resume typing and clicking.
+1. **Extract the ZIP** to a folder you can write to. Click Lock runs on Windows with .NET Framework 4.x.
+2. **Open ClickLock.exe.** It immediately blocks keystrokes, scrolling and clicks outside the popup. You can still move the pointer.
+3. **Click Restore access** or **×** to close the popup and resume normal input.
 
-![A close-up of the Click Lock popup showing its draggable header, shading slider and Restore access button](docs/showcase/controls.png)
+If the popup is out of reach, press **Ctrl+Alt+Delete**, open **Task Manager** and end **ClickLock.exe**. [More troubleshooting tips](docs/README.md#troubleshooting)
 
-## Choose how much you see
+![Click Lock between a keyboard and mouse, with the shading slider at its default 45% and both ways to exit visible.](docs/showcase/detail.webp)
 
-At **0%**, keep a video or reference page in view. Slide to **50%** to dim the desktop, or to **100%** for a fully black background. The popup stays visible at every setting.
+## Keep a video in view or go fully dark
 
-![The same desktop with the real Click Lock popup at 0%, 50% and 100% shading](docs/showcase/shading.png)
+Set **Shading** to **0%** to watch a video while you clean. Drag it to **100%** for a black background. The popup stays visible and input stays paused at every setting.
 
-## One popup across displays
+![Animated demonstration of the shading slider moving from a clear desktop to full black and back while the popup stays visible.](docs/showcase/dimming.webp)
 
-Drag the header to whichever screen is easiest to reach. One slider controls every connected display. Click Lock remembers the popup position and shading level for the next run.
+## Move the popup between screens
 
-![A laptop and external monitor dimmed together with the Click Lock controls on the larger screen](docs/showcase/displays.png)
+Drag the top bar to the display you want to use. One slider dims all connected screens together. Click Lock remembers the popup position and shading level the next time you open it.
 
-*Device mockups use the app’s own preview renders, enlarged for readability.*
+![Portrait and landscape monitors at the same shading level, with Click Lock on the larger screen.](docs/showcase/desk.webp)
 
-## Before you run it
+<p align="center"><sub>Device mockups show the app’s own popup enlarged for clarity. <a href="docs/showcase/popup.png">View the original 304 × 200 capture</a></sub></p>
 
-- **Requirements** — Windows with .NET Framework 4.x. The portable executable runs directly from its folder.
-- **Privacy** — Click Lock uses Windows input hooks. It saves only the popup coordinates and shading percentage in `settings.xml` beside the executable. The app has no network calls or keystroke log.
-- **Recovery** — Windows keeps **Ctrl+Alt+Delete** available. If the popup becomes unreachable, end `ClickLock.exe` in Task Manager. To secure your session, restore access first and press **Win+L**.
-- **Display scaling** — The panel has a fixed 304 × 200 pixel layout. Its apparent size can vary between displays with different scaling settings.
+## What stays on your PC
 
-## Build from source
+Click Lock saves the popup position and shading level in `settings.xml` beside the executable. It makes no network requests and keeps no log of what you type. [Read the privacy details](PRIVACY.md)
 
-On 64-bit Windows with the .NET Framework C# compiler, open PowerShell in the repository folder and run
+Anyone who can reach the mouse can restore access. To leave your PC unattended, close Click Lock and press **Win+L** to lock Windows.
 
-```powershell
-.\Build.ps1
-```
+---
 
-The build briefly displays the popup and shading during verification. It tests a staged executable with input blocking disabled, then copies the passing build to the repository root.
-
-| Command | Purpose |
-| --- | --- |
-| `.\ClickLock.exe --preview popup.png` | Save a screenshot while keeping input active. |
-| `.\Verify.ps1` | Recheck rendering, mouse routing, settings and cleanup in an isolated folder. |
-| `.\Verify-Live.ps1` | **Optional live test.** Temporarily blocks input, moves the pointer, sends test clicks and keystrokes, and checks both ways to unlock. Save work first. |
-
-[Application source](ClickLock.cs)　 · 　[Tests](tests)　 · 　[Report an issue](https://github.com/w-rakeeb/click-lock/issues/new)
+<p align="center">
+  <a href="ClickLock.cs">Source code</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="https://github.com/w-rakeeb/click-lock/releases">All releases</a>
+</p>

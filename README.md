@@ -7,23 +7,9 @@
 <p align="center"><strong>Clean your keyboard and mouse while your Windows apps keep running.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/w-rakeeb/click-lock/releases/latest"><img src="https://img.shields.io/github/v/release/w-rakeeb/click-lock" alt="Latest release"></a>
-  <a href="https://github.com/w-rakeeb/click-lock/releases"><img src="https://img.shields.io/github/downloads/w-rakeeb/click-lock/total" alt="Release downloads"></a>
-  <img src="https://img.shields.io/badge/platform-Windows-blue" alt="Platform Windows">
-  <img src="https://img.shields.io/badge/setup-portable-brightgreen" alt="Portable">
-  <a href="https://github.com/w-rakeeb/click-lock/releases/latest/download/ClickLock-Windows.zip"><img src="https://img.shields.io/badge/ZIP-22.4%20KiB-blue" alt="ZIP size 22.4 KiB"></a>
-</p>
-
-<p align="center">
   <strong><a href="https://github.com/w-rakeeb/click-lock/releases/latest/download/ClickLock-Windows.zip">Download for Windows</a></strong> &nbsp; · &nbsp;
   <a href="https://click-lock.vercel.app/#demo">Try the shading demo</a> &nbsp; · &nbsp;
   <a href="https://github.com/w-rakeeb/click-lock/releases/latest">Release notes</a>
-</p>
-<p align="center">
-  <a href="docs/README.md">User guide</a> ·
-  <a href="CONTRIBUTING.md#build-from-source">Build from source</a> ·
-  <a href="PRIVACY.md">Privacy</a> ·
-  <a href="https://github.com/w-rakeeb/click-lock/issues/new/choose">Report a bug</a>
 </p>
 
 ![Click Lock on a Windows laptop. The dark popup keeps Restore access within reach while input is paused.](docs/showcase/cover.webp)
@@ -47,6 +33,13 @@ Can't reach the popup? Press **Ctrl+Alt+Delete**, open **Task Manager** and end 
 | Ctrl+Alt+Delete | Remains available for recovery. |
 
 ![Click Lock between a keyboard and mouse, with the shading slider at its default 45% and both ways to exit visible.](docs/showcase/detail.webp)
+
+<p align="center">
+  <a href="docs/README.md">User guide</a> ·
+  <a href="CONTRIBUTING.md#build-from-source">Build from source</a> ·
+  <a href="PRIVACY.md">Privacy</a> ·
+  <a href="https://github.com/w-rakeeb/click-lock/issues/new/choose">Report a bug</a>
+</p>
 
 ## Keep a video in view or go fully dark
 
